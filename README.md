@@ -34,6 +34,13 @@ The 2017 Meteor code is kept on two branches: `original-moon` (Moon Unit) and
 
 ## Deploying
 
-Lives at https://moonunit.playintheshadowofdoom.com. Every push to `master` runs
-`.github/workflows/deploy.yml`, which builds the site and rsyncs `dist/` to the
-server. The secrets it needs are listed at the top of that file.
+Lives at https://moonunit.playintheshadowofdoom.com. To publish, run:
+
+```bash
+npm run deploy
+```
+
+It checks the maths, builds the site and rsyncs `dist/` to the server as the
+`site-deploy` user, with the `~/.ssh/doom_site_deploy` key. The subdomain itself
+(web folder, nginx, HTTPS) was set up once with `deploy/add-static-subdomain.sh moonunit`
+from the playintheshadowofdoom repo.
