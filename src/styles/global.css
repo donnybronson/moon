@@ -312,9 +312,10 @@ input[type=range] { width: 100%; accent-color: var(--tape-red); }
 .actual-row { display: flex; align-items: center; gap: 3rem; margin: 1rem 0 2rem; flex-wrap: wrap; }
 .actual-row figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
 .actual-row figcaption { font: 400 0.9rem var(--mono); color: var(--muted); }
-.ball { border-radius: 50%; }
-.ball.earth { background: radial-gradient(circle at 35% 35%, #9fd3ff, #2f6fd1 45%, #0b2a66); }
-.ball.moon { background: radial-gradient(circle at 35% 35%, #f4f1e8, #7c7a73); }
+/* The Earth and Moon from the porthole picture, cut out and shown at true size. */
+.ball { border-radius: 50%; background: #000 center / 102% no-repeat; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.6), 0 6px 18px rgb(0 0 0 / 0.5); }
+.ball.earth { background-image: url('/img/earth.webp'); }
+.ball.moon { background-image: url('/img/moon.webp'); }
 
 /* ---------- footer ---------- */
 
