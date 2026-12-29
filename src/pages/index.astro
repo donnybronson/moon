@@ -3,6 +3,7 @@ import '@fontsource/space-grotesk/400.css';
 import '@fontsource/space-grotesk/700.css';
 import '@fontsource/space-mono/400.css';
 import '@fontsource/space-mono/700.css';
+import '@fontsource/barlow-condensed/700.css';
 import '../styles/global.css';
 
 const title = 'Moon Unit';
@@ -23,28 +24,30 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
     <main>
       <!-- 1. Intro -->
       <section id="intro" class="step">
+        <img class="porthole" src="/img/space-view.webp" width="560" height="560" alt="The Moon and the Earth, seen through a round porthole" />
         <p class="kicker">A calibration tool</p>
-        <h1>Moon Unit</h1>
+        <h1><span class="tape red big">Moon Unit</span></h1>
         <p class="lede">Big numbers mean nothing.<br />Let’s measure the Moon on <em>your</em> scale.</p>
-        <button type="button" class="btn primary" data-go="form">Launch</button>
+        <button type="button" class="btn primary" data-go="form"><span class="tape">Launch</span></button>
       </section>
 
       <!-- 2. Name + height -->
       <section id="form" class="step" hidden>
         <form id="unit-form" novalidate>
-          <h2>Make your unit</h2>
+          <h2><span class="tape">Make your unit</span></h2>
 
           <label class="field">
-            <span class="label">Name your unit</span>
+            <span class="label tape">Name your unit</span>
             <input id="name" name="name" type="text" maxlength="30" autocomplete="given-name"
               placeholder="Your name, usually" required />
           </label>
 
           <fieldset class="field">
-            <legend class="label">Your height</legend>
+            <legend class="label tape">Your height</legend>
             <div class="toggle" role="radiogroup" aria-label="Units">
-              <label><input type="radio" name="system" value="metric" checked /><span>cm</span></label>
-              <label><input type="radio" name="system" value="imperial" /><span>ft &amp; in</span></label>
+              <label><input type="radio" name="system" value="metric" checked /><span class="tape blue">cm</span></label>
+              <span class="knob" aria-hidden="true"></span>
+              <label><input type="radio" name="system" value="imperial" /><span class="tape blue">ft &amp; in</span></label>
             </div>
             <div class="height metric">
               <label><input id="cm" name="cm" type="number" inputmode="decimal" min="30" max="300" step="0.5" placeholder="172" /><span>cm</span></label>
@@ -56,13 +59,13 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
           </fieldset>
 
           <p id="error" class="error" role="alert"></p>
-          <button type="submit" class="btn primary">Calibrate</button>
+          <button type="submit" class="btn primary"><span class="tape">Calibrate</span></button>
         </form>
       </section>
 
       <!-- 3. Results -->
       <section id="result" class="step" hidden>
-        <p class="kicker">Calibration complete</p>
+        <p class="kicker green">Calibration complete</p>
         <h2>1 <span data-name></span> = <span class="mono">384,400 km</span></h2>
         <p class="lede small">
           Lie down between the Earth and the Moon. If you stretch the whole way,
@@ -76,12 +79,12 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
 
         <div class="cards">
           <article class="card earth">
-            <h3>Earth</h3>
+            <h3><span class="tape blue">Earth</span></h3>
             <p class="big mono" id="earth-size"></p>
             <p id="earth-like"></p>
           </article>
           <article class="card moon">
-            <h3>Moon</h3>
+            <h3><span class="tape steel">Moon</span></h3>
             <p class="big mono" id="moon-size"></p>
             <p id="moon-like"></p>
           </article>
@@ -92,7 +95,7 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
         </p>
 
         <article class="card sun">
-          <h3>And the Sun?</h3>
+          <h3><span class="tape yellow">And the Sun?</span></h3>
           <p>
             On the <span data-name></span> scale the Sun is <strong class="mono" id="sun-size"></strong> across, <span id="sun-like"></span>.
           </p>
@@ -107,26 +110,26 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
         </ul>
 
         <div class="actions">
-          <button type="button" class="btn primary" data-go="real">See it at real size</button>
-          <button type="button" class="btn" id="share">Copy link</button>
-          <button type="button" class="btn ghost" data-go="form">Start again</button>
+          <button type="button" class="btn primary" data-go="real"><span class="tape">See it at real size</span></button>
+          <button type="button" class="btn" id="share"><span class="tape">Copy link</span></button>
+          <button type="button" class="btn" data-go="form"><span class="tape">Start again</span></button>
         </div>
         <p id="share-status" class="status" role="status"></p>
       </section>
 
       <!-- 4. Real size -->
       <section id="real" class="step" hidden>
-        <h2>Real size</h2>
+        <h2><span class="tape">Real size</span></h2>
         <div id="calibrate">
           <p class="lede small">
             Every screen is different. Hold a bank card against the screen and slide until the outline matches it.
           </p>
           <div class="card-outline" id="card-outline"><span>Your card here</span></div>
           <label class="field">
-            <span class="label">Card width</span>
+            <span class="label tape">Card width</span>
             <input id="pxmm" type="range" min="2" max="10" step="0.01" />
           </label>
-          <button type="button" class="btn primary" id="calibrated">That matches</button>
+          <button type="button" class="btn primary" id="calibrated"><span class="tape">That matches</span></button>
         </div>
 
         <div id="actual" hidden>
@@ -137,8 +140,8 @@ const description = 'Big numbers mean nothing. Measure the Moon on your own scal
           </div>
           <p class="try">Now picture them <strong id="real-gap"></strong> apart. Lie down and check.</p>
           <div class="actions">
-            <button type="button" class="btn" id="recalibrate">Adjust the size</button>
-            <button type="button" class="btn ghost" data-go="result">Back to results</button>
+            <button type="button" class="btn" id="recalibrate"><span class="tape">Adjust the size</span></button>
+            <button type="button" class="btn" data-go="result"><span class="tape">Back to results</span></button>
           </div>
         </div>
       </section>

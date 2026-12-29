@@ -11,6 +11,7 @@
     "deploy": "npm run check && astro build && rsync -az --delete -e 'ssh -i ~/.ssh/doom_site_deploy -o IdentitiesOnly=yes -o BatchMode=yes' dist/ site-deploy@playintheshadowofdoom.com:/var/www/moonunit.playintheshadowofdoom.com/"
   },
   "dependencies": {
+    "@fontsource/barlow-condensed": "^6.0.1",
     "@fontsource/space-grotesk": "^6.0.1",
     "@fontsource/space-mono": "^6.0.1",
     "astro": "^7.5.4"
